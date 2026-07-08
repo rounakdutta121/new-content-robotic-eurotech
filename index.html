@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robotic Welding Training Course | Eurotech Certification Mohali</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    screens: {
+                        'xs': '390px',
+                        'tablet': '768px',
+                        'laptop': '1024px',
+                        'desktop': '1280px',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#f8fafc',
+                            surface: '#ffffff',
+                            steel: '#334155',
+                            arc: '#0891b2',
+                            molten: '#ea580c',
+                            gold: '#d97706',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 24px rgba(15, 23, 42, 0.08)',
+                        'card': '0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        :root {
+            --header-h: 4rem;
+        }
+        @media (min-width: 640px) {
+            :root {
+                --header-h: 5rem;
+            }
+        }
+        @keyframes soft-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        .soft-pulse {
+            animation: soft-pulse 2s ease-in-out infinite;
+        }
+        .light-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+        }
+        @media (max-width: 640px) {
+            .light-grid {
+                background-size: 28px 28px;
+            }
+        }
+        html {
+            scroll-padding-top: var(--header-h);
+        }
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+        }
+        body {
+            padding-left: env(safe-area-inset-left, 0);
+            padding-right: env(safe-area-inset-right, 0);
+        }
+        img, svg, video {
+            max-width: 100%;
+            height: auto;
+        }
+        section {
+            overflow-x: clip;
+        }
+        .hero-title {
+            font-size: clamp(1.65rem, 5.5vw + 0.4rem, 3.4rem);
+        }
+        .section-title {
+            font-size: clamp(1.45rem, 3.2vw + 0.65rem, 3rem);
+        }
+        #mobile-menu {
+            max-height: calc(100dvh - var(--header-h));
+            -webkit-overflow-scrolling: touch;
+        }
+        #mobile-menu a {
+            display: flex;
+            align-items: center;
+            min-height: 44px;
+        }
+        /* Prevent iOS zoom on form focus */
+        @media (max-width: 640px) {
+            input, select, textarea {
+                font-size: 16px !important;
+            }
+        }
+        /* Short landscape phones */
+        /* Hero background image positioning */
+        .hero-bg-image {
+            object-position: 75% center;
+        }
+        @media (max-width: 640px) {
+            .hero-bg-image {
+                object-position: center center;
+            }
+        }
+        @media (max-height: 500px) and (orientation: landscape) {
+            .hero-section {
+                min-height: auto !important;
+                padding-top: 2rem !important;
+                padding-bottom: 2rem !important;
+            }
+        }
+        /* Modules section background — show robot arm on right on narrow screens */
+        .modules-bg-image {
+            object-position: center center;
+        }
+        @media (max-width: 1023px) {
+            .modules-bg-image {
+                object-position: 72% center;
+            }
+        }
+        @media (max-width: 767px) {
+            .modules-bg-image {
+                object-position: 88% center;
+            }
+        }
+        @media (max-width: 480px) {
+            .modules-bg-image {
+                object-position: 95% center;
+            }
+        }
+        /* Roadmap section background — open center aisle on mobile */
+        .roadmap-bg-image {
+            object-position: center center;
+        }
+        @media (max-width: 767px) {
+            .roadmap-bg-image {
+                object-position: 55% center;
+            }
+        }
+        @media (max-width: 480px) {
+            .roadmap-bg-image {
+                object-position: 50% center;
+            }
+        }
+        /* Careers section background */
+        .careers-bg-image {
+            object-position: center center;
+        }
+        @media (max-width: 767px) {
+            .careers-bg-image {
+                object-position: 45% center;
+            }
+        }
+        @media (max-width: 480px) {
+            .careers-bg-image {
+                object-position: 40% center;
+            }
+        }
+
+        /* ── Page Animations ── */
+        @media (prefers-reduced-motion: reduce) {
+            .anim-on-scroll,
+            .anim-hero-item,
+            .anim-notice,
+            .anim-header-in,
+            .anim-bg-kenburns,
+            .anim-icon-float,
+            .anim-gradient-text,
+            .anim-pulse-dot {
+                animation: none !important;
+                transition: none !important;
+            }
+            .anim-on-scroll {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(32px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-36px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(36px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.88); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes expandWidth {
+            from { transform: scaleX(0); opacity: 0; }
+            to { transform: scaleX(1); opacity: 1; }
+        }
+        @keyframes kenBurns {
+            from { transform: scale(1) translate(0, 0); }
+            to { transform: scale(1.1) translate(-1%, -1%); }
+        }
+        @keyframes floatY {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes shimmerText {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+        @keyframes iconPop {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        @keyframes modalOverlayIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes modalContentIn {
+            from { opacity: 0; transform: scale(0.88) translateY(24px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes menuSlideIn {
+            from { opacity: 0; transform: translateY(-12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .anim-notice {
+            animation: fadeInDown 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .anim-header-in {
+            animation: fadeInDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+        }
+        .anim-hero-item {
+            opacity: 0;
+            animation: fadeInUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation-delay: var(--anim-delay, 0s);
+        }
+        .anim-bg-kenburns {
+            animation: kenBurns 22s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+        .anim-gradient-text {
+            background-size: 200% auto;
+            animation: shimmerText 5s linear infinite;
+        }
+        .anim-icon-float {
+            animation: floatY 3.5s ease-in-out infinite;
+            animation-delay: var(--anim-delay, 0s);
+        }
+        .anim-pulse-dot {
+            animation: iconPop 2s ease-in-out infinite;
+        }
+
+        .anim-on-scroll {
+            opacity: 0;
+            transition:
+                opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transition-delay: var(--anim-delay, 0s);
+            will-change: opacity, transform;
+        }
+        .anim-on-scroll[data-anim="up"] { transform: translateY(32px); }
+        .anim-on-scroll[data-anim="down"] { transform: translateY(-24px); }
+        .anim-on-scroll[data-anim="left"] { transform: translateX(-36px); }
+        .anim-on-scroll[data-anim="right"] { transform: translateX(36px); }
+        .anim-on-scroll[data-anim="scale"] { transform: scale(0.88); }
+        .anim-on-scroll[data-anim="fade"] { transform: none; }
+        .anim-on-scroll.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        .anim-divider {
+            transform-origin: center;
+            transform: scaleX(0);
+            opacity: 0;
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+            transition-delay: var(--anim-delay, 0.15s);
+        }
+        .anim-divider.is-visible {
+            transform: scaleX(1);
+            opacity: 1;
+        }
+
+        .anim-card {
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.3s ease;
+        }
+        .anim-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+        }
+        .anim-card .w-14,
+        .anim-card .w-11,
+        .anim-card .w-10,
+        .anim-card .w-8 {
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .anim-card:hover .w-14,
+        .anim-card:hover .w-11,
+        .anim-card:hover .w-10,
+        .anim-card:hover .w-8 {
+            transform: scale(1.1) rotate(-3deg);
+        }
+
+        .anim-btn {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background-color 0.3s ease;
+        }
+        .anim-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(8, 145, 178, 0.3);
+        }
+        .anim-btn:active {
+            transform: translateY(0) scale(0.97);
+        }
+
+        .anim-nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .anim-nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, #0891b2, #ea580c);
+            transition: width 0.35s ease, left 0.35s ease;
+        }
+        .anim-nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .anim-input {
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+        }
+        .anim-input:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(8, 145, 178, 0.12);
+        }
+
+        .anim-list-item {
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        .anim-list-item:hover {
+            transform: translateX(6px);
+        }
+
+        .anim-logo {
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .anim-logo:hover {
+            transform: scale(1.05);
+        }
+
+        header.header-scrolled {
+            box-shadow: 0 6px 24px rgba(15, 23, 42, 0.1) !important;
+        }
+
+        #mobile-menu.menu-animating {
+            animation: menuSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        #successModal.modal-open {
+            animation: modalOverlayIn 0.35s ease forwards;
+        }
+        #successModal.modal-open > div {
+            animation: modalContentIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .anim-count {
+            display: inline-block;
+            animation: countUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation-delay: var(--anim-delay, 0s);
+            opacity: 0;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden light-grid">
+
+    <!-- Top Notice Bar -->
+    <div id="notice-bar" class="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 text-white text-[10px] sm:text-xs md:text-sm py-2 px-3 sm:px-4 text-center font-semibold tracking-wide sm:tracking-wider uppercase font-display flex justify-center items-center gap-2 leading-snug">
+        <span class="hidden sm:inline-block w-2.5 h-2.5 rounded-full bg-white animate-ping shrink-0"></span>
+        <span class="sm:hidden">2026 Admissions Open • Mohali Lab</span>
+        <span class="hidden sm:inline">Admissions Open for 2026 Batch • Limited Lab Seats in Mohali</span>
+    </div>
+
+    <!-- Header -->
+    <header id="site-header" class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                <a href="#" class="flex items-center min-w-0 shrink-0 max-w-[150px] xs:max-w-[170px] sm:max-w-[200px] md:max-w-[240px]">
+                    <img
+                        src="https://www.eurotechworld.net/wp-content/uploads/2019/08/cropped-Eurotechworld-logo.jpg"
+                        alt="Eurotech Assessment and Certification Services Pvt. Ltd."
+                        class="h-9 sm:h-11 md:h-12 w-auto max-w-full object-contain object-left"
+                        loading="eager"
+                        fetchpriority="high"
+                    >
+                </a>
+
+                <nav class="hidden xl:flex items-center gap-6 2xl:gap-8 text-sm font-medium flex-1 justify-center mx-4">
+                    <a href="#about" class="text-slate-600 hover:text-brand-arc transition-colors whitespace-nowrap">About</a>
+                    <a href="#modules" class="text-slate-600 hover:text-brand-arc transition-colors whitespace-nowrap">What You Learn</a>
+                    <a href="#roadmap" class="text-slate-600 hover:text-brand-arc transition-colors whitespace-nowrap">Course Steps</a>
+                    <a href="#parameters" class="text-slate-600 hover:text-brand-arc transition-colors whitespace-nowrap">Weld Settings</a>
+                    <a href="#eligibility" class="text-slate-600 hover:text-brand-arc transition-colors whitespace-nowrap">Who Can Join</a>
+                    <a href="#careers" class="text-slate-600 hover:text-brand-arc transition-colors whitespace-nowrap">Jobs After Course</a>
+                </nav>
+
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <a href="tel:+917347001401" class="hidden sm:flex lg:hidden xl:flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 rounded-md text-slate-700 hover:text-brand-molten transition-colors" aria-label="Call +91 73470 01401">
+                        <i class="fa-solid fa-phone text-brand-molten text-lg sm:text-base"></i>
+                        <span class="hidden xl:inline ml-2 text-sm font-medium whitespace-nowrap">+91 73470 01401</span>
+                    </a>
+                    <a href="#apply" class="hidden sm:inline-flex xl:hidden px-3 sm:px-4 py-2.5 rounded-md font-display font-bold tracking-wider text-xs sm:text-sm text-white bg-brand-arc hover:bg-cyan-700 shadow-sm transition-all duration-300 whitespace-nowrap items-center min-h-[44px]">
+                        ENQUIRE
+                    </a>
+                    <a href="#apply" class="hidden xl:inline-flex px-5 py-2.5 rounded-md font-display font-bold tracking-wider text-sm text-white bg-brand-arc hover:bg-cyan-700 shadow-sm transition-all duration-300 whitespace-nowrap items-center min-h-[44px]">
+                        ENQUIRE NOW
+                    </a>
+                    <button id="mobile-menu-btn" class="xl:hidden p-2.5 rounded-md text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-arc/30 shrink-0 min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+                        <i id="menu-icon" class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-slate-200 px-4 pt-4 pb-6 space-y-1 sm:space-y-2 shadow-lg transition-all duration-300 overflow-y-auto overscroll-contain">
+            <a href="#about" class="block py-3 px-3 rounded-md hover:bg-slate-50 text-slate-700 hover:text-brand-arc transition-colors">About</a>
+            <a href="#modules" class="block py-3 px-3 rounded-md hover:bg-slate-50 text-slate-700 hover:text-brand-arc transition-colors">What You Learn</a>
+            <a href="#roadmap" class="block py-3 px-3 rounded-md hover:bg-slate-50 text-slate-700 hover:text-brand-arc transition-colors">Course Steps</a>
+            <a href="#parameters" class="block py-3 px-3 rounded-md hover:bg-slate-50 text-slate-700 hover:text-brand-arc transition-colors">Weld Settings</a>
+            <a href="#eligibility" class="block py-3 px-3 rounded-md hover:bg-slate-50 text-slate-700 hover:text-brand-arc transition-colors">Who Can Join</a>
+            <a href="#careers" class="block py-3 px-3 rounded-md hover:bg-slate-50 text-slate-700 hover:text-brand-arc transition-colors">Jobs After Course</a>
+            <hr class="border-slate-200 my-2">
+            <div class="flex flex-col gap-3 px-3 pt-2">
+                <a href="tel:+917347001401" class="text-sm font-medium flex items-center gap-2 text-slate-700 py-2">
+                    <i class="fa-solid fa-phone text-brand-molten"></i>
+                    <span>+91 73470 01401</span>
+                </a>
+                <a href="#apply" class="block text-center py-3 rounded-md font-display font-bold tracking-wider text-white bg-brand-arc hover:bg-cyan-700 transition-all">
+                    ENQUIRE NOW
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero-section relative min-h-0 sm:min-h-[85vh] lg:min-h-[90vh] flex items-center justify-center overflow-hidden py-10 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 md:px-8 border-b border-slate-200">
+        <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+            <img
+                src="https://res.cloudinary.com/dadofd9d2/image/upload/v1783492220/741838651_1690702888835031_8184372350578363809_n.webp_zfbbyk.webp"
+                alt=""
+                class="hero-bg-image absolute inset-0 w-full h-full object-cover"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+            >
+            <div class="absolute inset-0 bg-gradient-to-r from-white/91 via-white/93 to-white/70 sm:to-white/60"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-white/45 via-white/25 to-white/80"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto w-full flex justify-center">
+            <div class="w-full max-w-5xl space-y-5 sm:space-y-8 text-center px-0 sm:px-2 min-w-0">
+                <div class="inline-flex flex-wrap justify-center items-center gap-x-2 gap-y-1 px-3 py-2 rounded-full bg-white/90 backdrop-blur-sm border border-cyan-200 max-w-full mx-auto shadow-sm">
+                    <span class="inline-block w-2 h-2 rounded-full bg-brand-arc soft-pulse shrink-0"></span>
+                    <span class="text-[10px] sm:text-xs font-semibold tracking-wide sm:tracking-wider text-cyan-800 uppercase text-balance">Hands-On Training • Eurotech Global Certification</span>
+                </div>
+
+                <h1 class="hero-title font-display font-extrabold text-slate-900 tracking-tight leading-[1.15] px-1 text-balance">
+                    Learn to Operate and Program
+                    <span class="block mt-1 sm:mt-2 text-transparent bg-clip-text bg-gradient-to-r from-brand-arc via-cyan-600 to-brand-molten anim-gradient-text">
+                        Industrial Welding Robots
+                    </span>
+                </h1>
+
+                <p class="text-black text-sm sm:text-lg md:text-xl max-w-3xl mx-auto leading-relaxed px-1 text-pretty">
+                    We teach you how to run real factory welding robots — from safety and teach-pendant programming to weld settings and quality checks. Train on live robots at our Mohali lab and earn a <strong class="text-black font-semibold">Eurotech Robotic Welding Operator & Programmer Certificate</strong>.
+                </p>
+
+                <div class="grid grid-cols-3 sm:grid-cols-3 gap-2 xs:gap-3 sm:gap-4 py-2 max-w-4xl mx-auto w-full">
+                    <div class="p-3 xs:p-4 sm:p-5 rounded-xl bg-white/90 backdrop-blur-sm border border-slate-200 shadow-card min-w-0">
+                        <div class="font-display font-bold text-base xs:text-xl sm:text-2xl md:text-3xl text-brand-arc break-words">200+ Hrs</div>
+                        <div class="text-[9px] xs:text-[10px] sm:text-xs text-slate-500 uppercase tracking-wide sm:tracking-wider mt-1 leading-tight">Lab Work</div>
+                    </div>
+                    <div class="p-3 xs:p-4 sm:p-5 rounded-xl bg-white/90 backdrop-blur-sm border border-slate-200 shadow-card min-w-0">
+                        <div class="font-display font-bold text-base xs:text-xl sm:text-2xl md:text-3xl text-brand-molten">Eurotech</div>
+                        <div class="text-[9px] xs:text-[10px] sm:text-xs text-slate-500 uppercase tracking-wide sm:tracking-wider mt-1 leading-tight">Certificate</div>
+                    </div>
+                    <div class="p-3 xs:p-4 sm:p-5 rounded-xl bg-white/90 backdrop-blur-sm border border-slate-200 shadow-card min-w-0">
+                        <div class="font-display font-bold text-base xs:text-xl sm:text-2xl md:text-3xl text-brand-gold">Live Training</div>
+                        <div class="text-[9px] xs:text-[10px] sm:text-xs text-slate-500 uppercase tracking-wide sm:tracking-wider mt-1 leading-tight">Robot Lab</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2 justify-center items-stretch sm:items-center w-full max-w-xl sm:max-w-none mx-auto">
+                    <a href="#apply" class="text-center px-5 sm:px-8 py-3.5 sm:py-4 rounded-lg font-display font-bold tracking-wider text-sm sm:text-base text-white bg-brand-arc hover:bg-cyan-700 shadow-sm transition-all duration-300 transform hover:-translate-y-0.5 w-full sm:w-auto">
+                        <i class="fa-solid fa-user-plus mr-2"></i> BOOK YOUR SEAT
+                    </a>
+                    <a href="#modules" class="text-center px-5 sm:px-8 py-3.5 sm:py-4 rounded-lg font-display font-bold tracking-wider text-sm sm:text-base text-slate-700 border border-slate-300 bg-white hover:bg-slate-50 hover:border-slate-400 transition-all duration-300 w-full sm:w-auto">
+                        SEE WHAT YOU LEARN <i class="fa-solid fa-arrow-down ml-2 animate-bounce"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-8 border-b border-slate-200 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-10 sm:mb-12 md:mb-16">
+                <h2 class="section-title font-display font-extrabold tracking-tight text-slate-900 px-1 text-balance">
+                    Why Train With Us?
+                </h2>
+                <div class="w-20 sm:w-24 h-1 bg-gradient-to-r from-brand-arc to-brand-molten mx-auto anim-divider"></div>
+                <p class="text-slate-600 text-sm sm:text-base md:text-lg px-1">
+                    Manual welding skills are not enough for modern factories. We help you move into robotic welding — with safe labs, real machines, and training that matches what industry needs.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 md:gap-8">
+                <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200 hover:border-brand-arc/40 hover:shadow-card transition-all duration-300 group min-w-0">
+                    <div class="w-14 h-14 rounded-lg bg-cyan-50 border border-cyan-200 flex items-center justify-center mb-6 group-hover:bg-brand-arc group-hover:text-white transition-all duration-300 text-brand-arc">
+                        <i class="fa-solid fa-user-shield text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3 text-slate-900">Safe Training Labs</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        Learn workplace safety first. Work with emergency stops, safety light curtains, safety relays, and zone lasers in a proper robot cell.
+                    </p>
+                    <ul class="text-xs text-slate-500 space-y-2 border-t border-slate-200 pt-4">
+                        <li><i class="fa-solid fa-check text-brand-arc mr-2"></i>Laser scanner setup</li>
+                        <li><i class="fa-solid fa-check text-brand-arc mr-2"></i>Emergency stop on teach pendant</li>
+                    </ul>
+                </div>
+
+                <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200 hover:border-brand-molten/40 hover:shadow-card transition-all duration-300 group min-w-0">
+                    <div class="w-14 h-14 rounded-lg bg-orange-50 border border-orange-200 flex items-center justify-center mb-6 group-hover:bg-brand-molten group-hover:text-white transition-all duration-300 text-brand-molten">
+                        <i class="fa-solid fa-gears text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3 text-slate-900">Real Factory Robots</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        No computer-only demos. You train on real multi-axis welding robots and write programs that actually weld metal.
+                    </p>
+                    <ul class="text-xs text-slate-500 space-y-2 border-t border-slate-200 pt-4">
+                        <li><i class="fa-solid fa-check text-brand-molten mr-2"></i>Multi-axis robot arms</li>
+                        <li><i class="fa-solid fa-check text-brand-molten mr-2"></i>Teach pendant control</li>
+                    </ul>
+                </div>
+
+                <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200 hover:border-brand-gold/40 hover:shadow-card transition-all duration-300 group min-w-0 md:col-span-2 lg:col-span-1">
+                    <div class="w-14 h-14 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center mb-6 group-hover:bg-brand-gold group-hover:text-white transition-all duration-300 text-brand-gold">
+                        <i class="fa-solid fa-fire text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3 text-slate-900">Full Weld Control</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        Learn how robot settings and weld settings work together — gas flow, wire feed, voltage, current, and travel speed.
+                    </p>
+                    <ul class="text-xs text-slate-500 space-y-2 border-t border-slate-200 pt-4">
+                        <li><i class="fa-solid fa-check text-brand-gold mr-2"></i>Gas and wire setup</li>
+                        <li><i class="fa-solid fa-check text-brand-gold mr-2"></i>MIG / MAG weld settings</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modules -->
+    <section id="modules" class="relative py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-8 border-b border-slate-200 overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+            <img
+                src="https://res.cloudinary.com/dadofd9d2/image/upload/v1783493721/7b6e9035-d027-46bf-b33d-ea72c208b7ad_ebvtt3.png"
+                alt=""
+                class="modules-bg-image absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+            >
+            <div class="absolute inset-0 bg-white/50 sm:bg-white/55 md:bg-white/62 lg:bg-white/68"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div class="lg:col-span-5 space-y-5 sm:space-y-6 text-center lg:text-left">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-arc">What You Learn</span>
+                    <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight text-slate-900 text-balance">
+                        Skills That Get You Hired
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Eurotech Assessment and Certification Services PVT LTD gives you a certificate that employers in automotive, construction, and aerospace trust.
+                    </p>
+
+                    <div class="p-6 rounded-xl bg-white/95 backdrop-blur-sm border border-slate-200 shadow-card space-y-4">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-award text-brand-gold text-xl mt-1"></i>
+                            <div>
+                                <h4 class="font-display font-bold text-slate-800">Recognised Certificate</h4>
+                                <p class="text-slate-600 text-xs mt-1">Training aligned with OSHA, AWS, and ISO quality standards used in global manufacturing.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                    <div class="p-5 sm:p-6 rounded-xl bg-white/95 backdrop-blur-sm border border-slate-200 hover:shadow-card transition-all">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-8 h-8 rounded-full bg-cyan-50 text-brand-arc flex items-center justify-center font-display font-bold text-sm shrink-0">01</span>
+                            <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 min-w-0">MIG / MAG Welding</h3>
+                        </div>
+                        <p class="text-slate-600 text-xs leading-relaxed mb-4">
+                            Learn gas metal arc welding for robots. Control wire speed, torch angle, and weld path for strong, clean joints.
+                        </p>
+                        <div class="space-y-2 text-[11px] text-slate-700 font-medium">
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-caret-right text-brand-arc"></i> Choose gas and wire type</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-caret-right text-brand-arc"></i> Set joint angle and fit-up</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-caret-right text-brand-arc"></i> Match settings to power source</div>
+                        </div>
+                    </div>
+
+                    <div class="p-5 sm:p-6 rounded-xl bg-white/95 backdrop-blur-sm border border-slate-200 hover:shadow-card transition-all">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-8 h-8 rounded-full bg-orange-50 text-brand-molten flex items-center justify-center font-display font-bold text-sm shrink-0">02</span>
+                            <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Safety & Maintenance</h3>
+                        </div>
+                        <p class="text-slate-600 text-xs leading-relaxed mb-4">
+                            Build safe daily habits. Learn how to check the robot cell before work and fix common small problems.
+                        </p>
+                        <div class="space-y-2 text-[11px] text-slate-700 font-medium">
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-caret-right text-brand-molten"></i> Light curtain safety</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-caret-right text-brand-molten"></i> Emergency stop use</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-caret-right text-brand-molten"></i> Daily cell checks</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weld Parameters -->
+    <section id="parameters" class="py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-8 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-10 sm:mb-12 md:mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-arc">Weld Settings</span>
+                <h2 class="section-title font-display font-extrabold leading-tight text-slate-900 px-1 text-balance">
+                    Key Settings Every Robot Welder Must Know
+                </h2>
+                <p class="text-slate-600 text-sm md:text-base px-1">
+                    These four settings control weld quality. You will learn to adjust them on real robots and check the results.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6 mb-10 sm:mb-12">
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 hover:border-brand-arc/40 hover:shadow-card transition-colors">
+                    <div class="w-11 h-11 rounded-lg bg-cyan-50 border border-cyan-200 flex items-center justify-center mb-4 text-brand-arc">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-slate-900 mb-1">Arc Voltage</h3>
+                    <p class="font-display text-2xl font-bold text-brand-arc mb-3">22 – 26 V</p>
+                    <p class="text-xs text-slate-600 leading-relaxed">Controls arc length and bead width. Too low = weak arc. Too high = wide pool and undercut risk.</p>
+                </div>
+
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 hover:border-brand-arc/40 hover:shadow-card transition-colors">
+                    <div class="w-11 h-11 rounded-lg bg-cyan-50 border border-cyan-200 flex items-center justify-center mb-4 text-brand-arc">
+                        <i class="fa-solid fa-gauge-high"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-slate-900 mb-1">Travel Speed</h3>
+                    <p class="font-display text-2xl font-bold text-brand-arc mb-3">40 – 60 cm/min</p>
+                    <p class="text-xs text-slate-600 leading-relaxed">How fast the torch moves. Too fast = weak weld. Too slow = too much heat and distortion.</p>
+                </div>
+
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 hover:border-brand-arc/40 hover:shadow-card transition-colors">
+                    <div class="w-11 h-11 rounded-lg bg-cyan-50 border border-cyan-200 flex items-center justify-center mb-4 text-brand-arc">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-slate-900 mb-1">Welding Current</h3>
+                    <p class="font-display text-2xl font-bold text-brand-arc mb-3">160 – 220 A</p>
+                    <p class="text-xs text-slate-600 leading-relaxed">Controls heat and penetration. Too low = poor fusion. Too high = burn-through on thin metal.</p>
+                </div>
+
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 hover:border-brand-arc/40 hover:shadow-card transition-colors">
+                    <div class="w-11 h-11 rounded-lg bg-cyan-50 border border-cyan-200 flex items-center justify-center mb-4 text-brand-arc">
+                        <i class="fa-solid fa-wind"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-slate-900 mb-1">Shielding Gas</h3>
+                    <p class="font-display text-2xl font-bold text-brand-arc mb-3">12 – 18 L/min</p>
+                    <p class="text-xs text-slate-600 leading-relaxed">Protects the weld from air. Too little = holes (porosity). Too much = wasted gas and turbulence.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch mb-10 sm:mb-12">
+                <div class="lg:col-span-5 bg-orange-50 p-5 sm:p-6 md:p-8 rounded-2xl border border-orange-200 flex flex-col justify-center space-y-4 text-center lg:text-left">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-molten">Live Lab Practice</span>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 leading-tight">
+                        Set Voltage, Speed, Current & Gas on Real Robots
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        In our Mohali lab you change all four settings together, run the weld, and check the bead quality. Every lesson uses production-grade robot cells — not just videos.
+                    </p>
+                    <a href="#apply" class="inline-flex items-center justify-center lg:justify-start gap-2 text-sm font-semibold text-brand-arc hover:text-cyan-800 transition-colors pt-2">
+                        Reserve a lab seat <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                    <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-2 h-2 rounded-full bg-yellow-500"></span>
+                            <h4 class="font-display font-bold text-sm text-yellow-700">Porosity</h4>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">Gas holes in the weld — often from wrong gas flow or dirty metal.</p>
+                    </div>
+                    <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                            <h4 class="font-display font-bold text-sm text-blue-700">Lack of Fusion</h4>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">Weld does not join properly — often from low voltage or current.</p>
+                    </div>
+                    <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                            <h4 class="font-display font-bold text-sm text-red-700">Burn-Through</h4>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">Metal melts through — too much heat on thin plate.</p>
+                    </div>
+                    <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                            <h4 class="font-display font-bold text-sm text-orange-700">Undercut / Pileup</h4>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">Bad bead shape — travel speed is too fast or too slow.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 pt-8 border-t border-slate-200">
+                <div class="flex items-start sm:items-center gap-3">
+                    <i class="fa-solid fa-circle-check text-brand-arc text-xl shrink-0 mt-0.5 sm:mt-0"></i>
+                    <div>
+                        <h5 class="font-display font-bold text-slate-800 text-sm">Torch & TCP Setup</h5>
+                        <p class="text-xs text-slate-600 mt-0.5">Set tool center point for accurate welds.</p>
+                    </div>
+                </div>
+                <div class="flex items-start sm:items-center gap-3">
+                    <i class="fa-solid fa-circle-check text-brand-arc text-xl shrink-0 mt-0.5 sm:mt-0"></i>
+                    <div>
+                        <h5 class="font-display font-bold text-slate-800 text-sm">Power Source Setup</h5>
+                        <p class="text-xs text-slate-600 mt-0.5">Link wire speed with arc length.</p>
+                    </div>
+                </div>
+                <div class="flex items-start sm:items-center gap-3">
+                    <i class="fa-solid fa-circle-check text-brand-arc text-xl shrink-0 mt-0.5 sm:mt-0"></i>
+                    <div class="min-w-0">
+                        <h5 class="font-display font-bold text-slate-800 text-sm">Quality Checks</h5>
+                        <p class="text-xs text-slate-600 mt-0.5">Spot undercut, porosity, and bad travel speed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section id="roadmap" class="relative py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-8 border-b border-slate-200 overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+            <img
+                src="https://res.cloudinary.com/dadofd9d2/image/upload/v1783494267/2d64fbd4-2d21-4975-88c5-b4f2cf7ac55e_daagnw.png"
+                alt=""
+                class="roadmap-bg-image absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+            >
+            <div class="absolute inset-0 bg-white/28 sm:bg-white/55 md:bg-white/62 lg:bg-white/68"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-10 sm:mb-12 md:mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-molten">Course Plan</span>
+                <h2 class="section-title font-display font-extrabold leading-tight text-slate-900 px-1 text-balance">
+                    9 Steps From Beginner to Job-Ready
+                </h2>
+                <p class="text-slate-600 text-sm md:text-base px-1">
+                    A clear step-by-step path for welders and engineering graduates who want to work with robotic welding systems.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6" id="roadmap-container"></div>
+        </div>
+    </section>
+
+    <!-- Eligibility -->
+    <section id="eligibility" class="py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-8 border-b border-slate-200 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div class="lg:col-span-4 space-y-5 sm:space-y-6 text-center lg:text-left">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-arc">Who Can Join</span>
+                    <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight text-slate-900 text-balance">
+                        Is This Course Right for You?
+                    </h2>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        We welcome engineering students and working professionals who want to build a career in robotic welding.
+                    </p>
+
+                    <div class="p-6 rounded-xl bg-orange-50 border border-orange-200 space-y-2">
+                        <p class="text-xs text-brand-molten font-bold uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Limited Lab Seats
+                        </p>
+                        <p class="text-[11px] text-slate-700 leading-relaxed">
+                            We keep batch sizes small so every student gets enough time on the robots with personal guidance from our trainers.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                    <div class="p-5 sm:p-6 rounded-xl bg-slate-50 border border-slate-200 hover:shadow-card transition-colors">
+                        <div class="flex items-center gap-3 mb-3">
+                            <i class="fa-solid fa-graduation-cap text-brand-arc text-xl shrink-0"></i>
+                            <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 min-w-0 leading-snug">Engineering Students & Graduates</h3>
+                        </div>
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            Mechanical, electrical, production, or electronics — if you want a career in factory automation.
+                        </p>
+                    </div>
+
+                    <div class="p-5 sm:p-6 rounded-xl bg-slate-50 border border-slate-200 hover:shadow-card transition-colors">
+                        <div class="flex items-center gap-3 mb-3">
+                            <i class="fa-solid fa-fire text-brand-arc text-xl shrink-0"></i>
+                            <h3 class="font-display font-bold text-sm sm:text-base text-slate-900">Experienced Welders</h3>
+                        </div>
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            At least 1 year of welding experience and ready to learn robot programming.
+                        </p>
+                    </div>
+
+                    <div class="p-5 sm:p-6 rounded-xl bg-slate-50 border border-slate-200 hover:shadow-card transition-colors">
+                        <div class="flex items-center gap-3 mb-3">
+                            <i class="fa-solid fa-industry text-brand-arc text-xl shrink-0"></i>
+                            <h3 class="font-display font-bold text-sm sm:text-base text-slate-900">Factory Supervisors</h3>
+                        </div>
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            Production planners and team leaders who want to bring robots into their plant.
+                        </p>
+                    </div>
+
+                    <div class="p-5 sm:p-6 rounded-xl bg-slate-50 border border-slate-200 hover:shadow-card transition-colors">
+                        <div class="flex items-center gap-3 mb-3">
+                            <i class="fa-solid fa-circle-nodes text-brand-arc text-xl shrink-0"></i>
+                            <h3 class="font-display font-bold text-sm sm:text-base text-slate-900">AWS Certified Welders</h3>
+                        </div>
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            Already certified welders who want to add robotic welding to their skills.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Careers -->
+    <section id="careers" class="relative py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-8 border-b border-slate-200 overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+            <img
+                src="https://res.cloudinary.com/dadofd9d2/image/upload/v1783494754/9fa82d38-901b-468d-8648-d5ada7b07d50_owlt6y.png"
+                alt=""
+                class="careers-bg-image absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+            >
+            <div class="absolute inset-0 bg-white/50 sm:bg-white/55 md:bg-white/62 lg:bg-white/68"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-10 sm:mb-12 md:mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-arc">After the Course</span>
+                <h2 class="section-title font-display font-extrabold leading-tight text-slate-900 px-1 text-balance">
+                    Jobs You Can Apply For
+                </h2>
+                <p class="text-slate-600 text-sm md:text-base px-1">
+                    Our graduates work in car factories, aerospace companies, and heavy metal fabrication plants across India and abroad.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 md:gap-8">
+                <div class="bg-white/95 backdrop-blur-sm rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between shadow-card">
+                    <div class="p-6 sm:p-8">
+                        <span class="text-[10px] font-bold text-brand-arc tracking-widest uppercase block mb-2">High Demand</span>
+                        <h4 class="font-display font-bold text-base sm:text-lg text-slate-900 mb-4">Robotic Welding Operator</h4>
+                        <p class="text-slate-600 text-xs leading-relaxed mb-6">
+                            Run robot cells on the factory floor. Monitor welds, fix small faults, and keep tools in good condition.
+                        </p>
+                    </div>
+                    <div class="px-5 sm:px-8 py-4 bg-slate-50/90 backdrop-blur-sm border-t border-slate-200 text-[10px] sm:text-xs text-slate-500 font-semibold uppercase flex justify-between items-center gap-2">
+                        <span class="truncate">Automotive & Heavy Industry</span>
+                        <i class="fa-solid fa-angle-right text-brand-arc shrink-0"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white/95 backdrop-blur-sm rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between shadow-card">
+                    <div class="p-6 sm:p-8">
+                        <span class="text-[10px] font-bold text-brand-molten tracking-widest uppercase block mb-2">Technical Role</span>
+                        <h4 class="font-display font-bold text-base sm:text-lg text-slate-900 mb-4">Robot Programmer / Technician</h4>
+                        <p class="text-slate-600 text-xs leading-relaxed mb-6">
+                            Set up and program robot cells. Calibrate torch paths and connect sensors and factory PLCs.
+                        </p>
+                    </div>
+                    <div class="px-5 sm:px-8 py-4 bg-slate-50/90 backdrop-blur-sm border-t border-slate-200 text-[10px] sm:text-xs text-slate-500 font-semibold uppercase flex justify-between items-center gap-2">
+                        <span class="truncate">Automation & Integration</span>
+                        <i class="fa-solid fa-angle-right text-brand-molten shrink-0"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white/95 backdrop-blur-sm rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between shadow-card sm:col-span-2 lg:col-span-1 min-w-0">
+                    <div class="p-6 sm:p-8">
+                        <span class="text-[10px] font-bold text-brand-gold tracking-widest uppercase block mb-2">Quality Role</span>
+                        <h4 class="font-display font-bold text-base sm:text-lg text-slate-900 mb-4">Weld Quality Supervisor</h4>
+                        <p class="text-slate-600 text-xs leading-relaxed mb-6">
+                            Check weld quality, run inspection tests, and make sure production meets safety and quality standards.
+                        </p>
+                    </div>
+                    <div class="px-5 sm:px-8 py-4 bg-slate-50/90 backdrop-blur-sm border-t border-slate-200 text-[10px] sm:text-xs text-slate-500 font-semibold uppercase flex justify-between items-center gap-2">
+                        <span class="truncate">Quality & Operations</span>
+                        <i class="fa-solid fa-angle-right text-brand-gold shrink-0"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Apply -->
+    <section id="apply" class="py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-8 bg-gradient-to-b from-white to-slate-100">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                <div class="lg:col-span-5 space-y-6 sm:space-y-8 text-center lg:text-left">
+                    <div class="space-y-4">
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-arc">Apply Now</span>
+                        <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight text-balance">
+                            Start Your Application
+                        </h2>
+                        <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                            Fill in the form and our team will call you to discuss batch dates, fees, and lab seat availability.
+                        </p>
+                    </div>
+
+                    <div class="space-y-5 sm:space-y-6 text-left max-w-md mx-auto lg:max-w-none lg:mx-0">
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-cyan-50 border border-cyan-200 flex items-center justify-center text-brand-arc shrink-0">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-slate-800 font-bold text-sm">Visit Our Lab</h4>
+                                <p class="text-slate-600 text-xs mt-1 leading-relaxed">
+                                    3rd Floor, Plot No: 146A, Sector 82, JLPL Industrial Area,<br class="hidden sm:block">
+                                    Sahibzada Ajit Singh Nagar (Mohali), Punjab 140306
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-cyan-50 border border-cyan-200 flex items-center justify-center text-brand-arc shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-slate-800 font-bold text-sm">Call Us</h4>
+                                <a href="tel:+917347001401" class="text-slate-600 text-xs mt-1 hover:text-brand-arc transition-colors inline-block">+91 73470 01401</a>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-cyan-50 border border-cyan-200 flex items-center justify-center text-brand-arc shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-slate-800 font-bold text-sm">Email Us</h4>
+                                <a href="mailto:info@eurotechworld.net" class="text-slate-600 text-xs mt-1 hover:text-brand-arc transition-colors break-all inline-block">info@eurotechworld.net</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-white p-4 sm:p-6 md:p-8 rounded-2xl border border-slate-200 shadow-soft relative mt-6 sm:mt-8 lg:mt-0 min-w-0">
+                    <div class="absolute -top-3 left-3 sm:left-6 right-3 sm:right-6 lg:right-auto px-3 sm:px-4 py-1.5 rounded bg-cyan-50 border border-cyan-200 text-[9px] sm:text-[10px] font-display font-bold tracking-wide sm:tracking-widest text-brand-arc uppercase text-center sm:text-left">
+                        ADMISSIONS OPEN FOR 2026 BATCH
+                    </div>
+
+                    <form id="contactForm" class="space-y-5 sm:space-y-6 pt-4" onsubmit="handleFormSubmit(event)">
+                        <div id="form-error" class="hidden p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm" role="alert"></div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                            <div class="space-y-2">
+                                <label for="name" class="block text-xs font-semibold text-slate-700 uppercase">Full Name *</label>
+                                <input type="text" id="name" name="name" required placeholder="John Doe" autocomplete="name"
+                                       class="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-brand-arc focus:ring-2 focus:ring-brand-arc/20 transition-colors min-h-[44px]">
+                            </div>
+
+                            <div class="space-y-2">
+                                <label for="email" class="block text-xs font-semibold text-slate-700 uppercase">Email Address *</label>
+                                <input type="email" id="email" name="email" required placeholder="john@example.com" autocomplete="email"
+                                       class="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-brand-arc focus:ring-2 focus:ring-brand-arc/20 transition-colors min-h-[44px]">
+                            </div>
+
+                            <div class="space-y-2">
+                                <label for="phone" class="block text-xs font-semibold text-slate-700 uppercase">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="9876543210" autocomplete="tel"
+                                       class="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-brand-arc focus:ring-2 focus:ring-brand-arc/20 transition-colors min-h-[44px]">
+                            </div>
+
+                            <div class="space-y-2">
+                                <label for="location" class="block text-xs font-semibold text-slate-700 uppercase">City / Location *</label>
+                                <input type="text" id="location" name="location" required placeholder="Mohali / Chandigarh" autocomplete="address-level2"
+                                       class="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-brand-arc focus:ring-2 focus:ring-brand-arc/20 transition-colors min-h-[44px]">
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label for="message" class="block text-xs font-semibold text-slate-700 uppercase">Career Goals & Prior Experience *</label>
+                            <textarea id="message" name="message" rows="4" required placeholder="Tell us briefly about your current experience level and career objectives..."
+                                      class="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-brand-arc focus:ring-2 focus:ring-brand-arc/20 transition-colors resize-none"></textarea>
+                        </div>
+
+                        <button id="submit-btn" type="submit" class="w-full py-3.5 sm:py-4 rounded-lg font-display font-bold tracking-wider text-sm sm:text-base text-white bg-brand-arc hover:bg-cyan-700 shadow-sm transition-all duration-300 transform active:scale-[0.98] min-h-[48px] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none">
+                            SUBMIT APPLICATION <i class="fa-solid fa-angles-right ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white text-slate-600 border-t border-slate-200 py-10 sm:py-12 px-4 sm:px-6 md:px-8 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 md:gap-8">
+            <div class="text-center md:text-left max-w-md">
+                <a href="#" class="inline-block mb-3 sm:mb-4">
+                    <img
+                        src="https://www.eurotechworld.net/wp-content/uploads/2019/08/cropped-Eurotechworld-logo.jpg"
+                        alt="Eurotech Assessment and Certification Services Pvt. Ltd."
+                        class="h-10 sm:h-12 w-auto max-w-[220px] sm:max-w-[260px] object-contain mx-auto md:mx-0"
+                        loading="lazy"
+                    >
+                </a>
+                <span class="block text-[10px] sm:text-xs text-slate-500 uppercase tracking-widest">Robotic Welding Training & Certification</span>
+                <p class="text-[10px] text-slate-400 mt-4 leading-relaxed">
+                    © 2026 Eurotech Assessment And Certification Services PVT LTD. All Rights Reserved.
+                </p>
+            </div>
+
+            <div class="flex flex-col items-center md:items-end gap-3 text-[10px] sm:text-xs text-slate-500 uppercase font-medium">
+                <div class="flex flex-wrap justify-center md:justify-end gap-x-5 gap-y-3 sm:gap-6">
+                    <a href="#about" class="hover:text-brand-arc transition-colors py-1">About</a>
+                    <a href="#modules" class="hover:text-brand-arc transition-colors py-1">What You Learn</a>
+                    <a href="#roadmap" class="hover:text-brand-arc transition-colors py-1">Course Steps</a>
+                    <a href="#eligibility" class="hover:text-brand-arc transition-colors py-1">Who Can Join</a>
+                    <a href="#apply" class="hover:text-brand-arc transition-colors py-1">Apply Now</a>
+                </div>
+                <div class="flex flex-wrap justify-center md:justify-end gap-x-5 gap-y-3 sm:gap-6">
+                    <a href="https://www.eurotechworld.net/privacy-policy/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-arc transition-colors py-1">Privacy Policy</a>
+                    <a href="https://www.eurotechworld.net/terms-conditions/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-arc transition-colors py-1">Terms &amp; Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 flex items-end sm:items-center justify-center p-3 sm:p-4 overflow-y-auto overscroll-contain">
+        <div class="bg-white max-w-md w-full rounded-2xl rounded-b-none sm:rounded-b-2xl border border-slate-200 p-5 sm:p-8 text-center space-y-5 sm:space-y-6 relative shadow-soft my-0 sm:my-4 max-h-[92dvh] overflow-y-auto">
+            <div class="absolute -top-10 sm:-top-12 left-1/2 -translate-x-1/2 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-cyan-50 border border-cyan-200 flex items-center justify-center text-brand-arc text-3xl sm:text-4xl">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <div class="pt-8 space-y-3">
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 tracking-wider">Application Received!</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Thank you, <strong id="modal-name-placeholder" class="text-slate-800">Candidate</strong>. We have received your application for our robotic welding course.
+                </p>
+
+                <div class="bg-slate-50 p-3 sm:p-4 rounded-xl border border-slate-200 text-left space-y-2 mt-4">
+                    <div class="flex flex-col sm:flex-row sm:justify-between gap-1 text-[11px] text-slate-600">
+                        <span class="shrink-0">Reference Number:</span>
+                        <span id="modal-id-placeholder" class="font-mono text-brand-arc uppercase break-all sm:text-right">ET-2026-X839</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:justify-between gap-1 text-[11px] text-slate-600">
+                        <span class="shrink-0">Campus:</span>
+                        <span class="text-slate-800 sm:text-right">Mohali Lab</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-[10px] text-slate-500">
+                Our admissions team will call you soon at <strong id="modal-phone-placeholder" class="text-slate-700">your number</strong> to discuss next steps.
+            </p>
+
+            <button onclick="closeModal()" class="w-full py-3 rounded-lg font-display font-bold tracking-wider text-white bg-brand-arc hover:bg-cyan-700 transition-all">
+                CLOSE
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const roadmapData = [
+            { id: "01", title: "How Robots Work", desc: "Learn robot parts, controllers, axis limits, and how much weight the arm can carry." },
+            { id: "02", title: "Types of Welding Robots", desc: "Study articulated arms, gantry systems, and smaller collaborative welding robots." },
+            { id: "03", title: "Torch & TCP Setup", desc: "Set the tool center point so the torch hits the weld spot with millimeter accuracy." },
+            { id: "04", title: "Teach Pendant Basics", desc: "Move the robot by hand, use coordinates, and write simple programs on the pendant." },
+            { id: "05", title: "Path Programming", desc: "Create straight lines, curves, and weave patterns before starting the weld." },
+            { id: "06", title: "Weld Settings", desc: "Adjust voltage, wire speed, gas flow, and travel speed for a good weld." },
+            { id: "07", title: "Fix Common Problems", desc: "Handle collisions, wire feed issues, alarm codes, and program errors." },
+            { id: "08", title: "Quality Inspection", desc: "Find defects like porosity, spatter, and undercut using visual and dye tests." },
+            { id: "09", title: "Production Setup", desc: "Run full programs with conveyors, turntables, and safety interlocks." }
+        ];
+
+        function renderRoadmap() {
+            const container = document.getElementById("roadmap-container");
+            container.innerHTML = "";
+
+            roadmapData.forEach((step, idx) => {
+                const stepCard = document.createElement("div");
+                stepCard.className = "p-5 sm:p-6 rounded-xl bg-white/95 backdrop-blur-sm border border-slate-200 flex flex-col justify-between group hover:border-brand-molten/40 hover:shadow-card transition-all duration-300 h-full min-w-0 anim-card";
+                stepCard.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="font-display font-extrabold text-2xl text-cyan-200 group-hover:text-brand-arc transition-colors">${step.id}</span>
+                            <span class="w-2 h-2 rounded-full bg-slate-300 group-hover:bg-brand-molten transition-colors anim-pulse-dot"></span>
+                        </div>
+                        <h4 class="font-display font-bold text-base text-slate-800 group-hover:text-slate-900 transition-colors mb-2">${step.title}</h4>
+                        <p class="text-slate-600 text-xs leading-relaxed">${step.desc}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between">
+                        <span class="text-[10px] text-slate-500 uppercase tracking-widest">Step ${idx + 1}</span>
+                        <i class="fa-solid fa-arrow-right-long text-slate-400 group-hover:translate-x-1 group-hover:text-brand-molten transition-all"></i>
+                    </div>
+                `;
+                container.appendChild(stepCard);
+                markScrollAnim(stepCard, "up", idx);
+            });
+
+            registerScrollAnimations(container.querySelectorAll(".anim-on-scroll"));
+        }
+
+        function markScrollAnim(el, type = "up", delayIndex = 0) {
+            if (!el || el.classList.contains("anim-on-scroll") || el.dataset.animRegistered || el.classList.contains("anim-hero-item")) return;
+            el.classList.add("anim-on-scroll");
+            el.dataset.anim = type;
+            el.dataset.animRegistered = "true";
+            el.style.setProperty("--anim-delay", `${(delayIndex % 8) * 0.07}s`);
+        }
+
+        function registerScrollAnimations(elements) {
+            if (!scrollObserver) return;
+            elements.forEach(el => scrollObserver.observe(el));
+        }
+
+        let scrollObserver;
+
+        function initScrollObserver() {
+            const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            scrollObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add("is-visible");
+                    scrollObserver.unobserve(entry.target);
+                });
+            }, {
+                threshold: prefersReduced ? 0 : 0.12,
+                rootMargin: "0px 0px -40px 0px"
+            });
+        }
+
+        function initHeroAnimations() {
+            const hero = document.querySelector(".hero-section");
+            if (!hero) return;
+
+            const heroContent = hero.querySelector(".relative.z-10 > div");
+            if (!heroContent) return;
+
+            const directChildren = [...heroContent.children];
+            directChildren.forEach((el, i) => {
+                el.classList.add("anim-hero-item");
+                el.style.setProperty("--anim-delay", `${i * 0.14}s`);
+            });
+
+            hero.querySelectorAll(".grid.grid-cols-3 > div").forEach((card, i) => {
+                card.classList.add("anim-card", "anim-hero-item");
+                card.style.setProperty("--anim-delay", `${0.55 + i * 0.12}s`);
+                const stat = card.querySelector(".font-display.font-bold");
+                if (stat) {
+                    stat.classList.add("anim-count");
+                    stat.style.setProperty("--anim-delay", `${0.7 + i * 0.12}s`);
+                }
+            });
+
+            hero.querySelectorAll("a").forEach(btn => btn.classList.add("anim-btn"));
+        }
+
+        function initPageAnimations() {
+            document.getElementById("notice-bar")?.classList.add("anim-notice");
+            document.getElementById("site-header")?.classList.add("anim-header-in");
+
+            document.querySelectorAll(".hero-bg-image, .modules-bg-image, .roadmap-bg-image, .careers-bg-image").forEach(img => {
+                img.classList.add("anim-bg-kenburns");
+            });
+
+            document.querySelectorAll("header a img, footer a img").forEach(img => img.classList.add("anim-logo"));
+
+            document.querySelectorAll("header nav a, #mobile-menu a").forEach(link => {
+                if (link.getAttribute("href")?.startsWith("#")) {
+                    link.classList.add("anim-nav-link");
+                }
+            });
+
+            document.querySelectorAll("header nav a, header .flex.items-center > a, #mobile-menu-btn").forEach((el, i) => {
+                el.classList.add("anim-hero-item");
+                el.style.setProperty("--anim-delay", `${0.25 + i * 0.06}s`);
+            });
+
+            document.querySelectorAll("#notice-bar span").forEach((el, i) => {
+                el.classList.add("anim-hero-item");
+                el.style.setProperty("--anim-delay", `${0.15 + i * 0.08}s`);
+            });
+
+            document.querySelectorAll("#apply .absolute.-top-3").forEach(el => markScrollAnim(el, "down", 0));
+
+            document.querySelectorAll("a.bg-brand-arc, button.bg-brand-arc, #contactForm button, .hero-section a").forEach(btn => {
+                btn.classList.add("anim-btn");
+            });
+
+            document.querySelectorAll("section:not(.hero-section)").forEach(section => {
+                const sectionId = section.id || "";
+
+                section.querySelectorAll("span.text-xs.font-bold.uppercase").forEach((el, i) => markScrollAnim(el, "fade", i));
+                section.querySelectorAll("h2, .section-title").forEach((el, i) => markScrollAnim(el, "up", i));
+                section.querySelectorAll("h3, h4, h5").forEach((el, i) => markScrollAnim(el, "up", i + 1));
+                section.querySelectorAll("p").forEach((el, i) => {
+                    if (!el.closest("#successModal") && !el.closest("form")) {
+                        markScrollAnim(el, "fade", i % 5);
+                    }
+                });
+
+                section.querySelectorAll(".anim-divider").forEach(el => scrollObserver.observe(el));
+
+                section.querySelectorAll(".grid > div, .grid > a").forEach((card, i) => {
+                    if (card.closest("#successModal") || card.closest("header")) return;
+                    card.classList.add("anim-card");
+                    const type = sectionId === "eligibility" && i % 2 === 1 ? "right" : i % 2 === 0 ? "up" : "left";
+                    markScrollAnim(card, type, i);
+                });
+
+                section.querySelectorAll("ul li").forEach((li, i) => {
+                    li.classList.add("anim-list-item");
+                    markScrollAnim(li, "left", i);
+                });
+
+                section.querySelectorAll(".flex.gap-4").forEach((row, i) => markScrollAnim(row, "left", i));
+
+                section.querySelectorAll(".fa-solid, .fa-angle-right").forEach((icon, i) => {
+                    if (icon.closest("button") || icon.closest(".anim-btn")) return;
+                    icon.classList.add("anim-icon-float");
+                    icon.style.setProperty("--anim-delay", `${(i % 6) * 0.4}s`);
+                });
+            });
+
+            document.querySelectorAll("#contactForm label").forEach((el, i) => markScrollAnim(el, "fade", i));
+            document.querySelectorAll("#contactForm input, #contactForm textarea").forEach((el, i) => {
+                el.classList.add("anim-input");
+                markScrollAnim(el, "up", i);
+            });
+            document.querySelectorAll("#contactForm button").forEach((el, i) => markScrollAnim(el, "scale", i));
+
+            document.querySelectorAll("#apply .lg\\:col-span-7").forEach(el => markScrollAnim(el, "right", 0));
+
+            document.querySelectorAll("footer > div > *").forEach((el, i) => markScrollAnim(el, i % 2 === 0 ? "up" : "fade", i));
+            document.querySelectorAll("footer a").forEach((el, i) => markScrollAnim(el, "fade", i));
+
+            document.querySelectorAll("#mobile-menu hr").forEach(el => markScrollAnim(el, "fade", 0));
+            document.querySelectorAll("#mobile-menu > a").forEach((el, i) => markScrollAnim(el, "left", i));
+
+            registerScrollAnimations(document.querySelectorAll(".anim-on-scroll, [data-anim], .anim-divider"));
+            initHeroAnimations();
+        }
+
+        function initHeaderScrollEffect() {
+            const header = document.getElementById("site-header");
+            if (!header) return;
+
+            const onScroll = () => {
+                header.classList.toggle("header-scrolled", window.scrollY > 20);
+            };
+            window.addEventListener("scroll", onScroll, { passive: true });
+            onScroll();
+        }
+
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const menuIcon = document.getElementById("menu-icon");
+
+        function setMobileMenuOpen(isOpen) {
+            mobileMenu.classList.toggle("hidden", !isOpen);
+            mobileMenu.classList.toggle("menu-animating", isOpen);
+            menuIcon.className = isOpen
+                ? "fa-solid fa-xmark text-2xl text-brand-arc"
+                : "fa-solid fa-bars text-2xl";
+            mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+            document.body.style.overflow = isOpen ? "hidden" : "";
+        }
+
+        mobileMenuBtn.addEventListener("click", () => {
+            setMobileMenuOpen(mobileMenu.classList.contains("hidden"));
+        });
+
+        const mobileLinks = mobileMenu.querySelectorAll("a");
+        mobileLinks.forEach(link => {
+            link.addEventListener("click", () => setMobileMenuOpen(false));
+        });
+
+        window.addEventListener("resize", () => {
+            if (window.innerWidth >= 1280) {
+                setMobileMenuOpen(false);
+            }
+        });
+
+        const WEBHOOK_URL = "https://damnart-ai-guladab.n8n-wsk.com/webhook/Robotic-Welding";
+
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const form = document.getElementById("contactForm");
+            const submitBtn = document.getElementById("submit-btn");
+            const errorEl = document.getElementById("form-error");
+            const formData = new FormData(form);
+            const payload = Object.fromEntries(formData.entries());
+            const randomID = "ET-2026-" + Math.floor(1000 + Math.random() * 9000);
+
+            payload.reference_id = randomID;
+            payload.course = "Robotic Welding Training";
+            payload.submitted_at = new Date().toISOString();
+
+            errorEl.classList.add("hidden");
+            errorEl.textContent = "";
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> SUBMITTING...';
+
+            try {
+                const response = await fetch(WEBHOOK_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error("Submission failed. Please try again.");
+                }
+
+                document.getElementById("modal-name-placeholder").textContent = payload.name;
+                document.getElementById("modal-phone-placeholder").textContent = payload.phone;
+                document.getElementById("modal-id-placeholder").textContent = randomID;
+
+                const successModal = document.getElementById("successModal");
+                successModal.classList.remove("hidden");
+                successModal.classList.add("modal-open");
+                document.body.style.overflow = "hidden";
+            } catch (error) {
+                errorEl.textContent = error.message || "Something went wrong. Please try again or call us directly.";
+                errorEl.classList.remove("hidden");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'SUBMIT APPLICATION <i class="fa-solid fa-angles-right ml-2"></i>';
+            }
+        }
+
+        function closeModal() {
+            const successModal = document.getElementById("successModal");
+            successModal.classList.add("hidden");
+            successModal.classList.remove("modal-open");
+            document.body.style.overflow = "auto";
+            document.getElementById("contactForm").reset();
+        }
+
+        window.onload = function() {
+            initScrollObserver();
+            renderRoadmap();
+            initPageAnimations();
+            initHeaderScrollEffect();
+        };
+    </script>
+</body>
+</html>
